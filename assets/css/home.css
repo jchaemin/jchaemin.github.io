@@ -195,7 +195,9 @@ main > section[id] { scroll-margin-top: 24px; }
 .dated tr + tr th, .dated tr + tr td { border-top: 1px solid #f1f2f4; }
 .dated td a { color: var(--body); }
 .dated td a:hover { color: var(--acc); }
-#proj-h .dated th { width: 150px; }
+#proj-h .dated th, #exp-h .dated th { width: 168px; }
+#exp-h strong { font-weight: 600; color: var(--ink); }
+.small { font-size: 14px; }
 .muted { color: var(--mid); }
 
 .pubs-f { display: grid; gap: 26px; }
@@ -237,6 +239,6 @@ main > section[id] { scroll-margin-top: 24px; }
   .pub { grid-template-columns: 1fr; gap: 8px; }
   .abbr .badge { display: inline-block; }
   .dated th { width: 84px; }
-  #proj-h .dated th, #proj-h .dated td { display: block; width: auto; border: 0; padding: 0; }
-  #proj-h .dated tr { display: block; padding: 8px 0; }
+  #proj-h .dated th, #proj-h .dated td, #exp-h .dated th, #exp-h .dated td { display: block; width: auto; border: 0; padding: 0; }
+  #proj-h .dated tr, #exp-h .dated tr { display: block; padding: 8px 0; }
 }

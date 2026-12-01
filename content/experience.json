@@ -1,52 +1,42 @@
 [
   {
-    "date": "2025–present",
-    "organization": "KAIST",
-    "description": "Graduate research · Language-model internals, simulated populations and deliberation, and satellite-based measurement",
-    "role": "Graduate research",
-    "detail": "Language-model internals, simulated populations and deliberation, and satellite-based measurement",
+    "date": "Dec 2026–Jun 2027",
+    "organization": "SkillBench",
+    "description": "Research Scientist · Research on measuring how AI tools shape knowledge workers' skills",
+    "role": "Research Scientist",
+    "detail": "Research on measuring how AI tools shape knowledge workers' skills",
+    "start_year": 2026,
+    "end_year": 2027,
+    "track": "research"
+  },
+  {
+    "date": "Feb 2025–Present",
+    "organization": "KAIST, School of Computing",
+    "description": "Graduate Research · LLM representations and faithful simulation of human behavior",
+    "role": "Graduate Research",
+    "detail": "LLM representations and faithful simulation of human behavior",
     "start_year": 2025,
     "end_year": null,
     "track": "research"
   },
   {
-    "date": "2024",
+    "date": "Jan 2024–Sep 2024",
     "organization": "NSUSLAB",
-    "description": "AI Engineer · LLM-based translation and customer-inquiry tools",
+    "description": "AI Engineer · Built LLM-based translation automation tools and customer-inquiry chatbots",
     "role": "AI Engineer",
-    "detail": "LLM-based translation and customer-inquiry tools",
+    "detail": "Built LLM-based translation automation tools and customer-inquiry chatbots",
     "start_year": 2024,
     "end_year": 2024,
     "track": "industry"
   },
   {
-    "date": "2023–2024",
-    "organization": "Orderly",
-    "description": "Founder · QR ordering platform for restaurants, connected to their POS systems to manage store data",
-    "role": "Founder",
-    "detail": "QR ordering platform for restaurants, connected to their POS systems to manage store data",
+    "date": "Jan 2023–Jun 2023",
+    "organization": "DSLAB, IBS",
+    "description": "Undergraduate Researcher · Multimodal PET–MRI fusion for Alzheimer's disease analysis",
+    "role": "Undergraduate Researcher",
+    "detail": "Multimodal PET–MRI fusion for Alzheimer's disease analysis",
     "start_year": 2023,
-    "end_year": 2024,
-    "track": "industry"
-  },
-  {
-    "date": "2023–2024",
-    "organization": "KAIST & IBS",
-    "description": "Undergraduate research · Graph learning and multimodal imaging",
-    "role": "Undergraduate research",
-    "detail": "Graph learning and multimodal imaging",
-    "start_year": 2023,
-    "end_year": 2024,
+    "end_year": 2023,
     "track": "research"
-  },
-  {
-    "date": "2022",
-    "organization": "OTDA",
-    "description": "Founder · Designer fashion-sharing platform",
-    "role": "Founder",
-    "detail": "Designer fashion-sharing platform",
-    "start_year": 2022,
-    "end_year": 2022,
-    "track": "industry"
   }
 ]

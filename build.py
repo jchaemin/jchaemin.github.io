@@ -1306,6 +1306,7 @@ def render_home() -> str:
                      for k, t in TOPICS.items())
     projs = "".join(f'<tr><th scope="row">{h(pr["period"])}</th><td><a href="projects/{h(pr["slug"])}/">{h(pr["title"])}</a><span class="muted"> &middot; {h(pr["partner"])}</span></td></tr>'
                     for pr in projects)
+    exp = "".join(f'<tr><th scope="row">{h(e["date"])}</th><td><strong>{h(e["organization"])}</strong><span class="muted"> &middot; {h(e["role"])}</span><div class="muted small">{h(e["detail"])}</div></td></tr>' for e in experience)
     socials = "".join(f'<a href="{h(l["url"])}"{ext(l["url"])}>{h(l["label"])}</a>' for l in site.get("profiles", []) if l.get("url"))
     email = site.get("email", "")
 
@@ -1343,6 +1344,11 @@ def render_home() -> str:
     <section id="proj-h">
       <h2>projects</h2>
       <table class="dated">{projs}</table>
+    </section>
+
+    <section id="exp-h">
+      <h2>experience</h2>
+      <table class="dated">{exp}</table>
     </section>
 
     <div class="social">{socials}</div>
