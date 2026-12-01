@@ -12,127 +12,95 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://chaeminjang.com/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
-  <link rel="stylesheet" href="assets/css/home.css?v=a68c40fe">
+  <link rel="preload" href="assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css?v=cc4e0e83">
+  <link rel="stylesheet" href="assets/css/home.css?v=ed126f80">
   <title>Chaemin Jang</title>
 </head>
-<body class="folio">
-  <nav class="topbar" aria-label="Main">
-    <div class="topbar-in">
-      <a class="brand" href="./"><b>Chaemin</b> Jang</a>
-      <ul><li><a href="./" class="on" aria-current="page">about</a></li><li><a href="research/">research</a></li><li><a href="assets/cv/cv.pdf">CV</a></li></ul>
-    </div>
-  </nav>
-  <main class="wrap">
-    <header class="hero">
-      <div class="hero-text">
-        <h1 class="hname"><b>Chaemin</b> Jang</h1>
-        <p class="hdesc">M.S. Student, <a href="https://cs.kaist.ac.kr/">School of Computing</a>, <a href="https://www.kaist.ac.kr/en/">KAIST</a></p>
-        <div class="bio">
-          <p>I'm an M.S. student at KAIST, co-advised by Jihee Kim and Dongman Lee. I study how language models produce their behavior.</p>
-          <p>One line of my work asks when information recoverable from a model’s internal states shapes its answers, and how to help models use what they have learned more reliably. The other asks whether language models faithfully reproduce human behavior: the distribution of people’s opinions, and the ways they interact and change their minds.</p>
-        </div>
-        <ul class="areas"><li><a href="research/internals/"><span class="dot t-internals"></span>LLM Internals</a><span>How models store, retrieve, and use what they learn.</span></li><li><a href="research/simulation/"><span class="dot t-simulation"></span>Simulation</a><span>How models reproduce populations, opinions, and human behavior.</span></li><li><a href="research/satellite/"><span class="dot t-satellite"></span>Satellite &amp; Low-Resource</a><span>How models measure places that lack data.</span></li></ul>
-      </div>
-      <figure class="hphoto">
-        <img src="assets/images/portrait-square.jpg" width="405" height="405" alt="Portrait of Chaemin Jang">
-        <figcaption>jchaemin@kaist.ac.kr</figcaption>
-      </figure>
-    </header>
+<body>
+<div class="page">
+  <aside class="card">
+    <a href="./" class="home-link"><span class="portrait" title="Hover for the pixel version"><img src="assets/images/portrait-square.jpg" width="320" height="320" alt="Portrait of Chaemin Jang"><svg class="sprite me-px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="1" width="1" height="1" fill="#1c1c22"/><rect x="6" y="1" width="1" height="1" fill="#1c1c22"/><rect x="7" y="1" width="1" height="1" fill="#1c1c22"/><rect x="8" y="1" width="1" height="1" fill="#1c1c22"/><rect x="9" y="1" width="1" height="1" fill="#1c1c22"/><rect x="10" y="1" width="1" height="1" fill="#1c1c22"/><rect x="3" y="2" width="1" height="1" fill="#1c1c22"/><rect x="4" y="2" width="1" height="1" fill="#1c1c22"/><rect x="5" y="2" width="1" height="1" fill="#1c1c22"/><rect x="6" y="2" width="1" height="1" fill="#1c1c22"/><rect x="7" y="2" width="1" height="1" fill="#1c1c22"/><rect x="8" y="2" width="1" height="1" fill="#1c1c22"/><rect x="9" y="2" width="1" height="1" fill="#1c1c22"/><rect x="10" y="2" width="1" height="1" fill="#1c1c22"/><rect x="11" y="2" width="1" height="1" fill="#1c1c22"/><rect x="12" y="2" width="1" height="1" fill="#1c1c22"/><rect x="2" y="3" width="1" height="1" fill="#1c1c22"/><rect x="3" y="3" width="1" height="1" fill="#1c1c22"/><rect x="4" y="3" width="1" height="1" fill="#1c1c22"/><rect x="5" y="3" width="1" height="1" fill="#1c1c22"/><rect x="6" y="3" width="1" height="1" fill="#1c1c22"/><rect x="7" y="3" width="1" height="1" fill="#1c1c22"/><rect x="8" y="3" width="1" height="1" fill="#1c1c22"/><rect x="9" y="3" width="1" height="1" fill="#1c1c22"/><rect x="10" y="3" width="1" height="1" fill="#1c1c22"/><rect x="11" y="3" width="1" height="1" fill="#1c1c22"/><rect x="12" y="3" width="1" height="1" fill="#1c1c22"/><rect x="13" y="3" width="1" height="1" fill="#1c1c22"/><rect x="2" y="4" width="1" height="1" fill="#1c1c22"/><rect x="3" y="4" width="1" height="1" fill="#1c1c22"/><rect x="4" y="4" width="1" height="1" fill="#1c1c22"/><rect x="5" y="4" width="1" height="1" fill="#1c1c22"/><rect x="6" y="4" width="1" height="1" fill="#1c1c22"/><rect x="7" y="4" width="1" height="1" fill="#1c1c22"/><rect x="8" y="4" width="1" height="1" fill="#1c1c22"/><rect x="9" y="4" width="1" height="1" fill="#1c1c22"/><rect x="10" y="4" width="1" height="1" fill="#1c1c22"/><rect x="11" y="4" width="1" height="1" fill="#1c1c22"/><rect x="12" y="4" width="1" height="1" fill="#1c1c22"/><rect x="13" y="4" width="1" height="1" fill="#1c1c22"/><rect x="14" y="4" width="1" height="1" fill="#1c1c22"/><rect x="2" y="5" width="1" height="1" fill="#1c1c22"/><rect x="3" y="5" width="1" height="1" fill="#1c1c22"/><rect x="4" y="5" width="1" height="1" fill="#1c1c22"/><rect x="5" y="5" width="1" height="1" fill="#1c1c22"/><rect x="6" y="5" width="1" height="1" fill="#1c1c22"/><rect x="7" y="5" width="1" height="1" fill="#1c1c22"/><rect x="8" y="5" width="1" height="1" fill="#1c1c22"/><rect x="9" y="5" width="1" height="1" fill="#1c1c22"/><rect x="10" y="5" width="1" height="1" fill="#f1d9c6"/><rect x="11" y="5" width="1" height="1" fill="#1c1c22"/><rect x="12" y="5" width="1" height="1" fill="#1c1c22"/><rect x="13" y="5" width="1" height="1" fill="#1c1c22"/><rect x="14" y="5" width="1" height="1" fill="#1c1c22"/><rect x="2" y="6" width="1" height="1" fill="#1c1c22"/><rect x="3" y="6" width="1" height="1" fill="#1c1c22"/><rect x="4" y="6" width="1" height="1" fill="#f1d9c6"/><rect x="5" y="6" width="1" height="1" fill="#f1d9c6"/><rect x="6" y="6" width="1" height="1" fill="#1c1c22"/><rect x="7" y="6" width="1" height="1" fill="#1c1c22"/><rect x="8" y="6" width="1" height="1" fill="#1c1c22"/><rect x="9" y="6" width="1" height="1" fill="#f1d9c6"/><rect x="10" y="6" width="1" height="1" fill="#f1d9c6"/><rect x="11" y="6" width="1" height="1" fill="#f1d9c6"/><rect x="12" y="6" width="1" height="1" fill="#1c1c22"/><rect x="13" y="6" width="1" height="1" fill="#1c1c22"/><rect x="14" y="6" width="1" height="1" fill="#1c1c22"/><rect x="2" y="7" width="1" height="1" fill="#1c1c22"/><rect x="3" y="7" width="1" height="1" fill="#f1d9c6"/><rect x="4" y="7" width="1" height="1" fill="#f1d9c6"/><rect x="5" y="7" width="1" height="1" fill="#f1d9c6"/><rect x="6" y="7" width="1" height="1" fill="#f1d9c6"/><rect x="7" y="7" width="1" height="1" fill="#f1d9c6"/><rect x="8" y="7" width="1" height="1" fill="#f1d9c6"/><rect x="9" y="7" width="1" height="1" fill="#f1d9c6"/><rect x="10" y="7" width="1" height="1" fill="#f1d9c6"/><rect x="11" y="7" width="1" height="1" fill="#f1d9c6"/><rect x="12" y="7" width="1" height="1" fill="#f1d9c6"/><rect x="13" y="7" width="1" height="1" fill="#f1d9c6"/><rect x="14" y="7" width="1" height="1" fill="#1c1c22"/><rect x="2" y="8" width="1" height="1" fill="#f1d9c6"/><rect x="3" y="8" width="1" height="1" fill="#f1d9c6"/><rect x="4" y="8" width="1" height="1" fill="#f1d9c6"/><rect x="5" y="8" width="1" height="1" fill="#1c1c22"/><rect x="6" y="8" width="1" height="1" fill="#f1d9c6"/><rect x="7" y="8" width="1" height="1" fill="#f1d9c6"/><rect x="8" y="8" width="1" height="1" fill="#f1d9c6"/><rect x="9" y="8" width="1" height="1" fill="#f1d9c6"/><rect x="10" y="8" width="1" height="1" fill="#1c1c22"/><rect x="11" y="8" width="1" height="1" fill="#f1d9c6"/><rect x="12" y="8" width="1" height="1" fill="#f1d9c6"/><rect x="13" y="8" width="1" height="1" fill="#f1d9c6"/><rect x="14" y="8" width="1" height="1" fill="#f1d9c6"/><rect x="2" y="9" width="1" height="1" fill="#f1d9c6"/><rect x="3" y="9" width="1" height="1" fill="#f1d9c6"/><rect x="4" y="9" width="1" height="1" fill="#f1d9c6"/><rect x="5" y="9" width="1" height="1" fill="#1c1c22"/><rect x="6" y="9" width="1" height="1" fill="#f1d9c6"/><rect x="7" y="9" width="1" height="1" fill="#f1d9c6"/><rect x="8" y="9" width="1" height="1" fill="#f1d9c6"/><rect x="9" y="9" width="1" height="1" fill="#f1d9c6"/><rect x="10" y="9" width="1" height="1" fill="#1c1c22"/><rect x="11" y="9" width="1" height="1" fill="#f1d9c6"/><rect x="12" y="9" width="1" height="1" fill="#f1d9c6"/><rect x="13" y="9" width="1" height="1" fill="#f1d9c6"/><rect x="14" y="9" width="1" height="1" fill="#ddbfa8"/><rect x="2" y="10" width="1" height="1" fill="#f1d9c6"/><rect x="3" y="10" width="1" height="1" fill="#f1d9c6"/><rect x="4" y="10" width="1" height="1" fill="#f1d9c6"/><rect x="5" y="10" width="1" height="1" fill="#f1d9c6"/><rect x="6" y="10" width="1" height="1" fill="#f1d9c6"/><rect x="7" y="10" width="1" height="1" fill="#f1d9c6"/><rect x="8" y="10" width="1" height="1" fill="#f1d9c6"/><rect x="9" y="10" width="1" height="1" fill="#f1d9c6"/><rect x="10" y="10" width="1" height="1" fill="#f1d9c6"/><rect x="11" y="10" width="1" height="1" fill="#f1d9c6"/><rect x="12" y="10" width="1" height="1" fill="#f1d9c6"/><rect x="13" y="10" width="1" height="1" fill="#f1d9c6"/><rect x="14" y="10" width="1" height="1" fill="#ddbfa8"/><rect x="3" y="11" width="1" height="1" fill="#f1d9c6"/><rect x="4" y="11" width="1" height="1" fill="#f1d9c6"/><rect x="5" y="11" width="1" height="1" fill="#f1d9c6"/><rect x="6" y="11" width="1" height="1" fill="#f1d9c6"/><rect x="7" y="11" width="1" height="1" fill="#f1d9c6"/><rect x="8" y="11" width="1" height="1" fill="#b98a7a"/><rect x="9" y="11" width="1" height="1" fill="#b98a7a"/><rect x="10" y="11" width="1" height="1" fill="#f1d9c6"/><rect x="11" y="11" width="1" height="1" fill="#f1d9c6"/><rect x="12" y="11" width="1" height="1" fill="#f1d9c6"/><rect x="13" y="11" width="1" height="1" fill="#ddbfa8"/><rect x="4" y="12" width="1" height="1" fill="#ddbfa8"/><rect x="5" y="12" width="1" height="1" fill="#f1d9c6"/><rect x="6" y="12" width="1" height="1" fill="#f1d9c6"/><rect x="7" y="12" width="1" height="1" fill="#f1d9c6"/><rect x="8" y="12" width="1" height="1" fill="#f1d9c6"/><rect x="9" y="12" width="1" height="1" fill="#f1d9c6"/><rect x="10" y="12" width="1" height="1" fill="#f1d9c6"/><rect x="11" y="12" width="1" height="1" fill="#f1d9c6"/><rect x="12" y="12" width="1" height="1" fill="#ddbfa8"/><rect x="3" y="13" width="1" height="1" fill="#2a2a31"/><rect x="4" y="13" width="1" height="1" fill="#2a2a31"/><rect x="5" y="13" width="1" height="1" fill="#2a2a31"/><rect x="6" y="13" width="1" height="1" fill="#2a2a31"/><rect x="7" y="13" width="1" height="1" fill="#ddbfa8"/><rect x="8" y="13" width="1" height="1" fill="#ddbfa8"/><rect x="9" y="13" width="1" height="1" fill="#2a2a31"/><rect x="10" y="13" width="1" height="1" fill="#2a2a31"/><rect x="11" y="13" width="1" height="1" fill="#2a2a31"/><rect x="12" y="13" width="1" height="1" fill="#2a2a31"/><rect x="2" y="14" width="1" height="1" fill="#2a2a31"/><rect x="3" y="14" width="1" height="1" fill="#2a2a31"/><rect x="4" y="14" width="1" height="1" fill="#2a2a31"/><rect x="5" y="14" width="1" height="1" fill="#2a2a31"/><rect x="6" y="14" width="1" height="1" fill="#2a2a31"/><rect x="7" y="14" width="1" height="1" fill="#2a2a31"/><rect x="8" y="14" width="1" height="1" fill="#2a2a31"/><rect x="9" y="14" width="1" height="1" fill="#2a2a31"/><rect x="10" y="14" width="1" height="1" fill="#2a2a31"/><rect x="11" y="14" width="1" height="1" fill="#2a2a31"/><rect x="12" y="14" width="1" height="1" fill="#2a2a31"/><rect x="13" y="14" width="1" height="1" fill="#2a2a31"/><rect x="1" y="15" width="1" height="1" fill="#2a2a31"/><rect x="2" y="15" width="1" height="1" fill="#2a2a31"/><rect x="3" y="15" width="1" height="1" fill="#2a2a31"/><rect x="4" y="15" width="1" height="1" fill="#3d3d46"/><rect x="5" y="15" width="1" height="1" fill="#2a2a31"/><rect x="6" y="15" width="1" height="1" fill="#2a2a31"/><rect x="7" y="15" width="1" height="1" fill="#2a2a31"/><rect x="8" y="15" width="1" height="1" fill="#2a2a31"/><rect x="9" y="15" width="1" height="1" fill="#2a2a31"/><rect x="10" y="15" width="1" height="1" fill="#2a2a31"/><rect x="11" y="15" width="1" height="1" fill="#3d3d46"/><rect x="12" y="15" width="1" height="1" fill="#2a2a31"/><rect x="13" y="15" width="1" height="1" fill="#2a2a31"/><rect x="14" y="15" width="1" height="1" fill="#2a2a31"/></svg></span>
+    <h1 class="name">Chaemin Jang</h1></a>
+    <p class="role">M.S. Student<br>School of Computing, KAIST</p>
+    <p class="adv">Co-advised by<br>Jihee Kim and Dongman Lee</p>
+    <ul class="links"><li><a href="mailto:jchaemin@kaist.ac.kr">Email</a></li><li><a href="https://scholar.google.com/citations?user=Zeo31B4AAAAJ" target="_blank" rel="noopener noreferrer">Scholar</a></li><li><a href="https://github.com/jchaemin" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/in/chaeminjang/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="assets/cv/cv.pdf">CV</a></li></ul>
+  </aside>
 
-    <section>
-      <h2>news</h2>
-      <div class="newsbox"><table class="dated"><tr><th scope="row">Dec 2026</th><td><a href="https://arxiv.org/abs/2609.07573" target="_blank" rel="noopener noreferrer">Off to NeurIPS 2026 workshops in Paris and Atlanta, with a spotlight at UserSim!</a></td></tr><tr><th scope="row">Dec 2026</th><td><a href="papers/who-differs/">Presenting “Who Differs” at the World Bank conference in Washington, D.C.</a></td></tr><tr><th scope="row">Nov 2026</th><td><a href="https://arxiv.org/abs/2609.07573" target="_blank" rel="noopener noreferrer">Spotlight at the NeurIPS 2026 UserSim workshop!</a></td></tr><tr><th scope="row">Nov 2026</th><td><a href="papers/who-differs/">“Who Differs” accepted at the World Bank survey measurement conference!</a></td></tr><tr><th scope="row">Nov 2026</th><td><a href="projects/sbs-dforum-2026/">Our 10,000-citizen deliberation simulation is on stage at SBS D-Forum 2026.</a></td></tr><tr><th scope="row">Oct 2026</th><td><a href="https://arxiv.org/abs/2607.25292" target="_blank" rel="noopener noreferrer">Presented at EMNLP 2026: LLMs can describe distributions but not sample from them.</a></td></tr><tr><th scope="row">Oct 2026</th><td><a href="papers/icl-suppresses-knowledge-recall/">Presented at COLM 2026: in-context examples suppress knowledge recall.</a></td></tr><tr><th scope="row">Sep 2026</th><td><a href="https://arxiv.org/abs/2609.07573" target="_blank" rel="noopener noreferrer">Simulated-deliberation paper accepted at two NeurIPS 2026 workshops!</a></td></tr><tr><th scope="row">Aug 2026</th><td><a href="https://arxiv.org/abs/2607.25292" target="_blank" rel="noopener noreferrer">Sampling paper accepted to Findings of EMNLP 2026!</a></td></tr><tr><th scope="row">Jul 2026</th><td><a href="projects/nk-crop-mapping/">Visited Stanford to discuss North Korean crop mapping with Profs. Lobell and Burney.</a></td></tr><tr><th scope="row">Jul 2026</th><td><a href="https://arxiv.org/abs/2604.27540" target="_blank" rel="noopener noreferrer">Knowledge-recall paper accepted to COLM 2026!</a></td></tr></table></div>
+  <main>
+    <section class="intro" aria-label="About">
+      <p class="thesis">I study how language models produce their behavior.</p>
+      <p>One line of my work asks when information recoverable from a model’s internal states shapes its answers, and how to help models use what they have learned more reliably. The other asks whether language models faithfully reproduce human behavior: the distribution of people’s opinions, and the ways they interact and change their minds.</p>
+      <ul class="dirs"><li><a href="research/internals/"><span class="dn">LLM Internals</span><span class="dl">How models store, retrieve, and use what they learn.</span><span class="dm">Read more &rarr;</span></a></li><li><a href="research/simulation/"><span class="dn">Simulation</span><span class="dl">How models reproduce populations, opinions, and human behavior.</span><span class="dm">Read more &rarr;</span></a></li><li><a href="research/satellite/"><span class="dn">Satellite &amp; Low-Resource</span><span class="dl">How models measure places that lack data.</span><span class="dm">Read more &rarr;</span></a></li></ul>
     </section>
 
-    <section>
-      <h2>publications</h2>
-      <ol class="pubs-f">
-        <li class="pub">
-          <div class="abbr"><span class="badge t-internals">Preprint 2026</span></div>
-          <div class="pbody">
-            <div class="ptitle-s"><a href="https://arxiv.org/abs/2610.21256" target="_blank" rel="noopener noreferrer">Isolating a Language Model’s Judgment with a Label-Free Subspace</a></div>
-            <div class="pauth"><em>Chaemin Jang</em>, Donggyu Lee, Jeesoo Kim, Dongman Lee, and Jihee Kim</div>
-            <div class="pven">Preprint, 2026</div>
-            <div class="pbtns"><button type="button" class="pbtn" aria-expanded="false" aria-controls="abs0">Abs</button><a class="pbtn" href="https://arxiv.org/abs/2610.21256" target="_blank" rel="noopener noreferrer">arXiv</a><a class="pbtn" href="https://arxiv.org/pdf/2610.21256" target="_blank" rel="noopener noreferrer">PDF</a><a class="pbtn" href="https://github.com/jchaemin/isolated-judgment" target="_blank" rel="noopener noreferrer">Code</a></div>
-            <div class="pabs" id="abs0" hidden><p>When instructions change, the differences in a model’s hidden states concentrate in a low-dimensional expression subspace that can be found without labels. Removing it isolates the model’s judgment, which stays reliable under new instructions: with a negated question, AUROC rises from 0.504 to 0.825 for entailment and from 0.480 to 0.891 for safety.</p></div>
-          </div>
-        </li>
-        <li class="pub">
-          <div class="abbr"><span class="badge t-simulation">World Bank 2026</span></div>
-          <div class="pbody">
-            <div class="ptitle-s"><a href="papers/who-differs/">Who Differs, and How Many? Assessing Language Models’ Potential to Complement Opinion Surveys</a></div>
-            <div class="pauth"><em>Chaemin Jang</em> and Jihee Kim</div>
-            <div class="pven">Better Data for Better Lives: Innovations in Survey Measurement in the Age of AI (World Bank) 2026</div>
-            <div class="pbtns"><a class="pbtn" href="papers/who-differs/">Abstract</a></div>
-            
-          </div>
-        </li>
-        <li class="pub">
-          <div class="abbr"><span class="badge t-internals">Preprint 2026</span></div>
-          <div class="pbody">
-            <div class="ptitle-s"><a href="https://arxiv.org/abs/2610.03251" target="_blank" rel="noopener noreferrer">Learning a Fact Is Not Learning How to Retrieve It</a></div>
-            <div class="pauth"><em>Chaemin Jang</em>, Jihee Kim, and Dongman Lee</div>
-            <div class="pven">Preprint, 2026</div>
-            <div class="pbtns"><button type="button" class="pbtn" aria-expanded="false" aria-controls="abs2">Abs</button><a class="pbtn" href="https://arxiv.org/abs/2610.03251" target="_blank" rel="noopener noreferrer">arXiv</a><a class="pbtn" href="https://arxiv.org/pdf/2610.03251" target="_blank" rel="noopener noreferrer">PDF</a><a class="pbtn" href="https://github.com/jchaemin/learning-retrieval" target="_blank" rel="noopener noreferrer">Code</a></div>
-            <div class="pabs" id="abs2" hidden><p>We separate learning a fact from learning to retrieve it. Two models learn the same new facts as plain statements; the one that earlier saw facts in five request forms can retrieve the new facts through other phrasings. Steering the hidden state just before the answer can turn retrieval on or off, across facts and relations.</p></div>
-          </div>
-        </li>
-        <li class="pub">
-          <div class="abbr"><span class="badge t-simulation">NeurIPS Workshop 2026</span></div>
-          <div class="pbody">
-            <div class="ptitle-s"><a href="https://arxiv.org/abs/2609.07573" target="_blank" rel="noopener noreferrer">From Simulated Citizens to Simulated Deliberation: Challenges in Representation and Interaction</a></div>
-            <div class="pauth"><em>Chaemin Jang</em>, Junsik Min, Jaewoo Choi, Donggyu Lee, Haiin Lee, Junyoung Park, Namhee Kim, Hyunwoo Kim, Jungwon Kim, Juho Kim, Nuri Kim, and Jihee Kim</div>
-            <div class="pven">SocialAgent and UserSim Workshops @ NeurIPS 2026<span class="award">Spotlight, UserSim @ NeurIPS 2026</span></div>
-            <div class="pbtns"><button type="button" class="pbtn" aria-expanded="false" aria-controls="abs3">Abs</button><a class="pbtn" href="https://arxiv.org/abs/2609.07573" target="_blank" rel="noopener noreferrer">arXiv</a><a class="pbtn" href="https://arxiv.org/pdf/2609.07573" target="_blank" rel="noopener noreferrer">PDF</a><a class="pbtn" href="https://github.com/jchaemin/simulated-deliberation" target="_blank" rel="noopener noreferrer">Code</a></div>
-            <div class="pabs" id="abs3" hidden><p>Simulating a deliberating public needs agents whose opinions reflect a population and change through discussion. Across six LLMs, national surveys, controlled experiments and the 2017 Shin-Kori deliberative poll, agents argue convincingly but represent opinion too narrowly, and change positions even when they cannot see each other.</p></div>
-          </div>
-        </li>
-        <li class="pub">
-          <div class="abbr"><span class="badge t-simulation">EMNLP Findings 2026</span></div>
-          <div class="pbody">
-            <div class="ptitle-s"><a href="https://arxiv.org/abs/2607.25292" target="_blank" rel="noopener noreferrer">Instruction-Tuned Language Models Cannot Sample from Distributions They Can Describe</a></div>
-            <div class="pauth"><em>Chaemin Jang</em>, Jihee Kim, and Dongman Lee</div>
-            <div class="pven">Findings of EMNLP 2026</div>
-            <div class="pbtns"><button type="button" class="pbtn" aria-expanded="false" aria-controls="abs4">Abs</button><a class="pbtn" href="https://arxiv.org/abs/2607.25292" target="_blank" rel="noopener noreferrer">arXiv</a><a class="pbtn" href="https://arxiv.org/pdf/2607.25292" target="_blank" rel="noopener noreferrer">PDF</a><a class="pbtn" href="https://github.com/jchaemin/instruct-sampling-collapse" target="_blank" rel="noopener noreferrer">Code</a></div>
-            <div class="pabs" id="abs4" hidden><p>Silicon sampling treats each model call as an independent survey respondent, but instruction-tuned models collapse to one answer: the same persona gives the same answer on more than half of a public-opinion benchmark. Asking the model to describe the distribution in a single call more than halves error against human survey data, and Prompt-Perturbed Argyle cuts error by 21% when per-persona answers are needed.</p></div>
-          </div>
-        </li>
-        <li class="pub">
-          <div class="abbr"><span class="badge t-internals">COLM 2026</span></div>
-          <div class="pbody">
-            <div class="ptitle-s"><a href="https://arxiv.org/abs/2604.27540" target="_blank" rel="noopener noreferrer">In-Context Examples Suppress Scientific Knowledge Recall in LLMs</a></div>
-            <div class="pauth"><em>Chaemin Jang</em>, Woojin Park, Hyeok Yun, Dongman Lee, and Jihee Kim</div>
-            <div class="pven">COLM 2026</div>
-            <div class="pbtns"><button type="button" class="pbtn" aria-expanded="false" aria-controls="abs5">Abs</button><a class="pbtn" href="https://arxiv.org/abs/2604.27540" target="_blank" rel="noopener noreferrer">arXiv</a><a class="pbtn" href="https://arxiv.org/pdf/2604.27540" target="_blank" rel="noopener noreferrer">PDF</a><a class="pbtn" href="papers/icl-suppresses-knowledge-recall/">Website</a></div>
-            <div class="pabs" id="abs5" hidden><p>In-context examples make models rely less on scientific formulas they can already recall, shifting them toward fitting patterns in the examples, even when the examples come from that same formula. The shift holds across 60 latent-structure tasks in five domains, whether accuracy falls, holds, or appears to rise.</p></div>
-          </div>
-        </li>
-      </ol>
+    <section aria-labelledby="news-h">
+      <h2 id="news-h">News</h2>
+      <div class="news-box" tabindex="0" role="region" aria-label="All news"><ol class="rows news"><li class="row"><p class="side"><time datetime="2026-12">Dec 2026</time></p><div class="main"><p><a href="https://arxiv.org/abs/2609.07573" target="_blank" rel="noopener noreferrer">Off to NeurIPS 2026 workshops in Paris and Atlanta, with a spotlight at UserSim!</a></p></div></li><li class="row"><p class="side"><time datetime="2026-12">Dec 2026</time></p><div class="main"><p><a href="papers/who-differs/">Presenting “Who Differs” at the World Bank conference in Washington, D.C.</a></p></div></li><li class="row"><p class="side"><time datetime="2026-11">Nov 2026</time></p><div class="main"><p><a href="https://arxiv.org/abs/2609.07573" target="_blank" rel="noopener noreferrer">Spotlight at the NeurIPS 2026 UserSim workshop!</a></p></div></li><li class="row"><p class="side"><time datetime="2026-11">Nov 2026</time></p><div class="main"><p><a href="papers/who-differs/">“Who Differs” accepted at the World Bank survey measurement conference!</a></p></div></li><li class="row"><p class="side"><time datetime="2026-11">Nov 2026</time></p><div class="main"><p><a href="projects/sbs-dforum-2026/">Our 10,000-citizen deliberation simulation is on stage at SBS D-Forum 2026.</a></p></div></li><li class="row"><p class="side"><time datetime="2026-10">Oct 2026</time></p><div class="main"><p><a href="https://arxiv.org/abs/2607.25292" target="_blank" rel="noopener noreferrer">Presented at EMNLP 2026: LLMs can describe distributions but not sample from them.</a></p></div></li><li class="row"><p class="side"><time datetime="2026-10">Oct 2026</time></p><div class="main"><p><a href="papers/icl-suppresses-knowledge-recall/">Presented at COLM 2026: in-context examples suppress knowledge recall.</a></p></div></li><li class="row"><p class="side"><time datetime="2026-09">Sep 2026</time></p><div class="main"><p><a href="https://arxiv.org/abs/2609.07573" target="_blank" rel="noopener noreferrer">Simulated-deliberation paper accepted at two NeurIPS 2026 workshops!</a></p></div></li><li class="row"><p class="side"><time datetime="2026-08">Aug 2026</time></p><div class="main"><p><a href="https://arxiv.org/abs/2607.25292" target="_blank" rel="noopener noreferrer">Sampling paper accepted to Findings of EMNLP 2026!</a></p></div></li><li class="row"><p class="side"><time datetime="2026-07">Jul 2026</time></p><div class="main"><p><a href="projects/nk-crop-mapping/">Visited Stanford to discuss North Korean crop mapping with Profs. Lobell and Burney.</a></p></div></li><li class="row"><p class="side"><time datetime="2026-07">Jul 2026</time></p><div class="main"><p><a href="https://arxiv.org/abs/2604.27540" target="_blank" rel="noopener noreferrer">Knowledge-recall paper accepted to COLM 2026!</a></p></div></li></ol></div>
     </section>
 
-    <section id="proj-h">
-      <h2>projects</h2>
-      <table class="dated"><tr><th scope="row">2026</th><td><a href="projects/sbs-dforum-2026/">Human–AI Deliberation for SBS D-Forum 2026</a><span class="muted"> &middot; SBS · with KAIST KIXLAB</span></td></tr><tr><th scope="row">2026</th><td><a href="projects/ai-science-hub/">AI-Agent-Based Social Simulation: Validation and Alignment with Human Behavior</a><span class="muted"> &middot; Ministry of Science and ICT · AI-Science Hub</span></td></tr><tr><th scope="row">2026</th><td><a href="projects/nk-crop-mapping/">Mapping North Korean Agriculture from Satellite Imagery</a><span class="muted"> &middot; Ministry of Unification · with Stanford University</span></td></tr></table>
+    <section aria-labelledby="pubs-h">
+      <h2 id="pubs-h">Selected publications</h2>
+      <ol class="rows"><li class="row"><p class="side">World Bank 2026</p><div class="main"><p class="pt"><a href="papers/who-differs/">Who Differs, and How Many? Assessing Language Models’ Potential to Complement Opinion Surveys</a></p><p class="pa"><b>Chaemin Jang</b>, Jihee Kim</p><p class="pv">Better Data for Better Lives: Innovations in Survey Measurement in the Age of AI (World Bank) 2026</p><p class="pl"><a href="papers/who-differs/">Abstract</a></p></div></li><li class="row"><p class="side">NeurIPS Workshop 2026</p><div class="main"><p class="pt"><a href="https://arxiv.org/abs/2609.07573" target="_blank" rel="noopener noreferrer">From Simulated Citizens to Simulated Deliberation: Challenges in Representation and Interaction</a></p><p class="pa"><b>Chaemin Jang</b>, Junsik Min, Jaewoo Choi, Donggyu Lee, Haiin Lee, Junyoung Park, Namhee Kim, Hyunwoo Kim, Jungwon Kim, Juho Kim, Nuri Kim, Jihee Kim</p><p class="pv">SocialAgent and UserSim Workshops @ NeurIPS 2026</p><p class="award">Spotlight at UserSim @ NeurIPS 2026</p><p class="pl"><a href="https://arxiv.org/abs/2609.07573" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2609.07573" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://github.com/jchaemin/simulated-deliberation" target="_blank" rel="noopener noreferrer">Code</a></p></div></li><li class="row"><p class="side">EMNLP Findings 2026</p><div class="main"><p class="pt"><a href="https://arxiv.org/abs/2607.25292" target="_blank" rel="noopener noreferrer"><span class="nb">Instruction-Tuned</span> Language Models Cannot Sample from Distributions They Can Describe</a></p><p class="pa"><b>Chaemin Jang</b>, Jihee Kim, Dongman Lee</p><p class="pv">Findings of EMNLP 2026</p><p class="pl"><a href="https://arxiv.org/abs/2607.25292" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2607.25292" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://github.com/jchaemin/instruct-sampling-collapse" target="_blank" rel="noopener noreferrer">Code</a></p></div></li><li class="row"><p class="side">COLM 2026</p><div class="main"><p class="pt"><a href="https://arxiv.org/abs/2604.27540" target="_blank" rel="noopener noreferrer"><span class="nb">In-Context</span> Examples Suppress Scientific Knowledge Recall in LLMs</a></p><p class="pa"><b>Chaemin Jang</b>, Woojin Park, Hyeok Yun, Dongman Lee, Jihee Kim</p><p class="pv">COLM 2026</p><p class="pl"><a href="https://arxiv.org/abs/2604.27540" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2604.27540" target="_blank" rel="noopener noreferrer">PDF</a><a href="papers/icl-suppresses-knowledge-recall/">Project</a></p></div></li><li class="row"><p class="side">Preprint 2026</p><div class="main"><p class="pt"><a href="https://arxiv.org/abs/2610.21256" target="_blank" rel="noopener noreferrer">Isolating a Language Model’s Judgment with a <span class="nb">Label-Free</span> Subspace</a></p><p class="pa"><b>Chaemin Jang</b>, Donggyu Lee, Jeesoo Kim, Dongman Lee, Jihee Kim</p><p class="pl"><a href="https://arxiv.org/abs/2610.21256" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2610.21256" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://github.com/jchaemin/isolated-judgment" target="_blank" rel="noopener noreferrer">Code</a></p></div></li><li class="row"><p class="side">Preprint 2026</p><div class="main"><p class="pt"><a href="https://arxiv.org/abs/2610.03251" target="_blank" rel="noopener noreferrer">Learning a Fact Is Not Learning How to Retrieve It</a></p><p class="pa"><b>Chaemin Jang</b>, Jihee Kim, Dongman Lee</p><p class="pl"><a href="https://arxiv.org/abs/2610.03251" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2610.03251" target="_blank" rel="noopener noreferrer">PDF</a><a href="https://github.com/jchaemin/learning-retrieval" target="_blank" rel="noopener noreferrer">Code</a></p></div></li></ol>
     </section>
 
-    <section id="exp-h">
-      <h2>experience</h2>
-      <table class="dated"><tr><th scope="row">Dec 2026–Jun 2027</th><td><strong>SkillBench</strong><span class="muted"> &middot; Research Scientist</span><div class="muted small">Research on measuring how AI tools shape knowledge workers&#x27; skills</div></td></tr><tr><th scope="row">Feb 2025–Present</th><td><strong>KAIST, School of Computing</strong><span class="muted"> &middot; Graduate Research</span><div class="muted small">LLM representations and faithful simulation of human behavior</div></td></tr><tr><th scope="row">Jan 2024–Sep 2024</th><td><strong>NSUSLAB</strong><span class="muted"> &middot; AI Engineer</span><div class="muted small">Built LLM-based translation automation tools and customer-inquiry chatbots</div></td></tr><tr><th scope="row">Jan 2023–Jun 2023</th><td><strong>DSLAB, IBS</strong><span class="muted"> &middot; Undergraduate Researcher</span><div class="muted small">Multimodal PET–MRI fusion for Alzheimer&#x27;s disease analysis</div></td></tr></table>
+    <section aria-labelledby="proj-h">
+      <h2 id="proj-h">Projects</h2>
+      <ol class="rows">
+      <li class="row"><p class="side">2026</p><div class="main"><p class="pt"><a href="projects/sbs-dforum-2026/">Human–AI Deliberation for SBS D-Forum 2026</a></p>
+        <p class="pa">SBS · with KAIST KIXLAB</p><p class="pd">Simulated 10,000 citizens deliberating in 1,000 rooms on polarizing issues, for SBS D-Forum 2026.</p></div></li>
+      <li class="row"><p class="side">2026</p><div class="main"><p class="pt"><a href="projects/ai-science-hub/">AI-Agent-Based Social Simulation: Validation and Alignment with Human Behavior</a></p>
+        <p class="pa">Ministry of Science and ICT · AI-Science Hub</p><p class="pd">Building and validating an LLM-agent social simulation framework against human deliberation data.</p></div></li>
+      <li class="row"><p class="side">2026</p><div class="main"><p class="pt"><a href="projects/nk-crop-mapping/">Mapping North Korean Agriculture from Satellite Imagery</a></p>
+        <p class="pa">Ministry of Unification · with Stanford University</p><p class="pd">10 m crop maps of the Hwanghae provinces for 2019–2025, built without field labels and checked against official statistics.</p></div></li></ol>
     </section>
 
-    <div class="social"><a href="mailto:jchaemin@kaist.ac.kr">Email</a><a href="https://scholar.google.com/citations?user=Zeo31B4AAAAJ" target="_blank" rel="noopener noreferrer">Scholar</a><a href="https://github.com/jchaemin" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/chaeminjang/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="assets/cv/cv.pdf">CV</a></div>
+    <section aria-labelledby="exp-h">
+      <h2 id="exp-h">Experience</h2>
+      <ol class="rows"><li class="row"><p class="side">Feb 2025–Present</p><div class="main"><p class="pt">KAIST, School of Computing<span class="role-in">Graduate Research</span></p><p class="pd">LLM representations and faithful simulation of human behavior</p></div></li><li class="row"><p class="side">Dec 2026–Jun 2027</p><div class="main"><p class="pt">SkillBench<span class="role-in">Research Scientist</span></p><p class="pd">Research on measuring how AI tools shape knowledge workers&#x27; skills</p></div></li><li class="row"><p class="side">Jan 2024–Sep 2024</p><div class="main"><p class="pt">NSUSLAB<span class="role-in">AI Engineer</span></p><p class="pd">Built LLM-based translation automation tools and customer-inquiry chatbots</p></div></li><li class="row"><p class="side">Jan 2023–Jun 2023</p><div class="main"><p class="pt">DSLAB, IBS<span class="role-in">Undergraduate Researcher</span></p><p class="pd">Multimodal PET–MRI fusion for Alzheimer&#x27;s disease analysis</p></div></li></ol>
+    </section>
+
+    <footer>&copy; 2026 Chaemin Jang · Updated Dec 2026</footer>
   </main>
-  <footer class="foot">&copy; 2026 Chaemin Jang. Layout based on <a href="https://github.com/alshedivat/al-folio">al-folio</a>. Last updated Dec 2026.</footer>
-  <script>
-  document.querySelectorAll('.pbtn[aria-controls]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var el = document.getElementById(b.getAttribute('aria-controls'));
-      var open = el.hidden; el.hidden = !open; b.setAttribute('aria-expanded', open);
-      b.classList.toggle('on', open);
-    });
+</div>
+<script>
+(() => {
+  // Section titles arrive the way a language model writes: token by token, behind a blinking cursor
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; io.unobserve(e.target);
+    const el = e.target, toks = el.dataset.full.match(/.{1,3}/g) || [];
+    let i = 0; el.textContent = ''; el.classList.add('streaming');
+    const tick = () => {
+      if (i >= toks.length) { setTimeout(() => el.classList.remove('streaming'), 900); return; }
+      el.append(toks[i++]); setTimeout(tick, 70 + Math.random() * 90);
+    };
+    tick();
+  }), { threshold: 1 });
+  document.querySelectorAll('main > section > h2:not(.ptitle)').forEach(el => {
+    el.dataset.full = el.textContent; el.setAttribute('aria-label', el.textContent);
+    el.textContent = ' '; io.observe(el);
   });
-  </script>
+})();
+</script>
+
+<script>
+(() => {
+  document.querySelector('.theme')?.addEventListener('click', () => {
+    const d = document.documentElement, t = d.dataset.theme === 'dark' ? 'light' : 'dark';
+    d.dataset.theme = t; try { localStorage.setItem('theme', t); } catch (_) {}
+  });
+  // The grid is a map: cells light up where the pointer passes, like pixels being classified
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
+  const layer = document.createElement('div'); layer.className = 'scan'; layer.setAttribute('aria-hidden', 'true'); document.body.prepend(layer);
+  let last = '';
+  addEventListener('pointermove', e => {
+    const x = Math.floor(e.pageX / 32) * 32, y = Math.floor(e.pageY / 32) * 32, key = x + ',' + y;
+    if (key === last) return; last = key;
+    const c = document.createElement('i'); c.style.left = x + 'px'; c.style.top = y + 'px';
+    layer.append(c); setTimeout(() => c.remove(), 1200);
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>

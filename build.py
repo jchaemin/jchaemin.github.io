@@ -1002,6 +1002,8 @@ def build_paper2(src: str, slug: str) -> None:
     {home_footer()}
   </main>
 </div>
+{STREAM}
+{SCAN}
 </body>
 </html>
 """
@@ -1012,17 +1014,25 @@ def build_paper2(src: str, slug: str) -> None:
 
 def render_404() -> str:
     """Served by GitHub Pages for any missing path, so every link is root-absolute."""
-    return page_head("Page not found · " + site["name"], "This page does not exist.", "404.html", "/") + f"""
+    return head("Game over — " + site["name"], "This page does not exist.", "404.html", "/") + f"""
 <body>
-<div class="page">
-  {id_card("/")}
-  <main>
-    <section class="intro sub">
-      <h2 class="ptitle">Page not found</h2>
-      <div class="prose lead"><p>This page does not exist. <a href="/">Back to the homepage</a>.</p></div>
-    </section>
-  </main>
-</div>
+<main class="lost">
+{top_bar("/")}
+  <section class="over px" aria-labelledby="over-h">
+    {sprite(ME_SPRITE, ME_COLORS, "over-me")}
+    <h1 id="over-h">GAME OVER</h1>
+    <p class="why">404 · this page does not exist</p>
+    <p class="cont-q">CONTINUE? <span id="count">9</span></p>
+    <p><a class="start" href="/"><span class="tri" aria-hidden="true"></span>PRESS START<span class="sub">BACK TO HOME</span></a></p>
+  </section>
+</main>
+<script>
+(() => {{
+  const c = document.getElementById('count'); let n = 9;
+  const t = setInterval(() => {{ n -= 1; c.textContent = n; if (n === 0) {{ clearInterval(t); c.parentElement.textContent = 'INSERT COIN'; }} }}, 1000);
+}})();
+</script>
+{SCAN}
 </body>
 </html>
 """
@@ -1052,23 +1062,22 @@ def pub_item(p: dict, pre: str = "") -> str:
     lk = "".join(f'<a href="{h(rel(u, pre))}"{ext(u)}>{h(l)}</a>' for l, u in links)
     a = p.get("award")
     award = f'<p class="award">{h(a["label"].title())} at {h(a["text"])}</p>' if a else ""
-    full = f'<p class="pv">{"Preprint, " + str(year_of(p)) if is_preprint(p) else h(p["venue"])}</p>'
+    full = "" if is_preprint(p) else f'<p class="pv">{h(p["venue"])}</p>'
     return (f'<li class="row"><p class="side">{h(venue_tag(p))}</p><div class="main">'
             f'<p class="pt">{title_html(p)}</p><p class="pa">{authors(p)}</p>{full}{award}'
             f'<p class="pl">{lk}</p></div></li>')
 
 
-def id_card(pre: str = "", active: str = "") -> str:
-    """Top navbar (al-folio layout): name on the left, sections on the right."""
-    first, _, rest = site["name"].partition(" ")
-    items = [("about", pre or "./"), ("research", f"{pre}research/"), ("CV", f"{pre}assets/cv/cv.pdf")]
-    nav = "".join(f'<li><a href="{u}"{" class=\"on\" aria-current=\"page\"" if l == active else ""}>{l}</a></li>' for l, u in items)
-    return f"""<nav class="topbar" aria-label="Main">
-    <div class="topbar-in">
-      <a class="brand" href="{pre or './'}"><b>{h(first)}</b> {h(rest)}</a>
-      <ul>{nav}</ul>
-    </div>
-  </nav>"""
+def id_card(pre: str = "") -> str:
+    links = "".join(f'<li><a href="{h(rel(l["url"], pre))}"{ext(l["url"])}>{h(l["label"])}</a></li>'
+                    for l in site.get("profiles", []) if l.get("url"))
+    return f"""<aside class="card">
+    <a href="{pre or './'}" class="home-link"><span class="portrait" title="Hover for the pixel version"><img src="{pre}assets/images/portrait-square.jpg" width="320" height="320" alt="Portrait of {h(site['name'])}">{sprite(ME_SPRITE, ME_COLORS, "me-px")}</span>
+    <h1 class="name">{h(site['name'])}</h1></a>
+    <p class="role">M.S. Student<br>School of Computing, KAIST</p>
+    <p class="adv">Co-advised by<br>Jihee Kim and Dongman Lee</p>
+    <ul class="links">{links}</ul>
+  </aside>"""
 
 
 def page_head(title: str, desc: str, path: str, pre: str = "") -> str:
@@ -1087,8 +1096,8 @@ def page_head(title: str, desc: str, path: str, pre: str = "") -> str:
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="{url}">
   <link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+  <link rel="preload" href="{pre}assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  {css(pre, "fonts.css")}
   {css(pre, "home.css")}
   <title>{h(title)}</title>
 </head>"""
@@ -1119,7 +1128,7 @@ def render_project_page2(pr: dict) -> str:
             body += '<ul class="bul">' + "".join(f"<li>{h(x)}</li>" for x in sec["bullets"]) + "</ul>"
         secs += f'<section><h2>{h(sec["heading"])}</h2><div class="prose">{body}</div></section>'
     related = [p for p in order(papers) if arxiv_id(p) in pr.get("papers", [])]
-    rel_html = (f'<section><h2>Related papers</h2><ol class="rows pubs">{"".join(pub_item(p, pre) for p in related)}</ol></section>'
+    rel_html = (f'<section><h2>Related papers</h2><ol class="rows">{"".join(pub_item(p, pre) for p in related)}</ol></section>'
                 if related else "")
     return page_head(f"{pr['title']} · {site['name']}", pr["line"], f"projects/{pr['slug']}/", pre) + f"""
 <body>
@@ -1140,6 +1149,8 @@ def render_project_page2(pr: dict) -> str:
     {home_footer()}
   </main>
 </div>
+{STREAM}
+{SCAN}
 </body>
 </html>
 """
@@ -1204,7 +1215,7 @@ def render_topic(k: str) -> str:
     return page_head(f"{t['name']} · {site['name']}", t["line"], f"research/{k}/", pre) + f"""
 <body>
 <div class="page">
-  {id_card(pre, "research")}
+  {id_card(pre)}
   <main>
     <p class="crumb"><a href="{pre}">&larr; Home</a></p>
     <section class="intro sub" aria-label="{h(t['name'])}">
@@ -1214,7 +1225,7 @@ def render_topic(k: str) -> str:
       {f'<h3>Questions</h3><ul class="bul qs">{qs}</ul>' if qs else ""}
     </section>
     {f'<section aria-labelledby="tproj-h"><h2 id="tproj-h">Projects</h2>{"".join(topic_project(pr, pre) for pr in prs)}</section>' if prs else ""}
-    {f'<section aria-labelledby="tpap-h"><h2 id="tpap-h">Papers</h2><ol class="rows pubs">{"".join(topic_paper(x, pre) for x in ps)}</ol></section>' if ps else ""}
+    {f'<section aria-labelledby="tpap-h"><h2 id="tpap-h">Papers</h2><ol class="rows">{"".join(topic_paper(x, pre) for x in ps)}</ol></section>' if ps else ""}
     <section aria-labelledby="other-h">
       <h2 id="other-h">Other directions</h2>
       <ul class="dirs two">{others}</ul>
@@ -1222,6 +1233,8 @@ def render_topic(k: str) -> str:
     {home_footer()}
   </main>
 </div>
+{STREAM}
+{SCAN}
 </body>
 </html>
 """
@@ -1235,7 +1248,7 @@ def render_research2() -> str:
 <body>
 <script>(() => {{ const k = location.hash.slice(1); if ([{keys}].includes(k)) location.replace(k + '/'); }})();</script>
 <div class="page">
-  {id_card(pre, "research")}
+  {id_card(pre)}
   <main>
     <p class="crumb"><a href="{pre}">&larr; Home</a></p>
     <section class="intro sub" aria-label="Research">
@@ -1246,127 +1259,96 @@ def render_research2() -> str:
     {home_footer()}
   </main>
 </div>
+{STREAM}
+{SCAN}
 </body>
 </html>
 """
 
 
 def render_home() -> str:
-    """Homepage. Layout follows al-folio (alshedivat/al-folio): navbar, name and photo,
-    dated news table, publications with venue badges and small outline buttons."""
-    first, _, rest = site["name"].partition(" ")
+    ps = order(papers)
+    pub = [p for p in ps if not is_preprint(p)]
+    pre = [p for p in ps if is_preprint(p)]
+    links = "".join(f'<li><a href="{h(l["url"])}"{ext(l["url"])}>{h(l["label"])}</a></li>'
+                    for l in site.get("profiles", []) if l.get("url"))
+    dirs = "".join(f'<li><a href="research/{k}/"><span class="dn">{h(t["name"])}</span>'
+                   f'<span class="dl">{h(t["line"])}</span><span class="dm">Read more &rarr;</span></a></li>' for k, t in TOPICS.items())
 
-    def abstract(p):
-        r = research.get(key_of(p), {})
-        return r.get("summary") or r.get("line") or ""
-
-    def paper(i, p):
-        aid = arxiv_id(p)
-        btn = []
-        ab = abstract(p)
-        if ab:
-            btn.append(f'<button type="button" class="pbtn" aria-expanded="false" aria-controls="abs{i}">Abs</button>')
-        if p.get("url"):
-            lab = p.get("url_label") or ("arXiv" if aid else "Paper")
-            btn.append(f'<a class="pbtn" href="{h(p["url"])}"{ext(p["url"])}>{h(lab)}</a>')
-        if aid:
-            u = f"https://arxiv.org/pdf/{aid}"
-            btn.append(f'<a class="pbtn" href="{u}"{ext(u)}>PDF</a>')
-        for l in p.get("links", []):
-            if l["url"].rstrip("/") != p.get("url", "").rstrip("/") and l["label"].lower() != "paper":
-                btn.append(f'<a class="pbtn" href="{h(l["url"])}"{ext(l["url"])}>{h("Website" if l["label"] == "Project" else l["label"])}</a>')
-        auth = ", ".join(f"<em>{h(x)}</em>" if x == ME else h(x) for x in p["authors"])
-        if len(p["authors"]) > 1:
-            k = auth.rfind(", ")
-            auth = auth[:k] + (", and " if len(p["authors"]) > 2 else " and ") + auth[k + 2:]
-        venue = f"Preprint, {year_of(p)}" if is_preprint(p) else h(p["venue"])
-        aw = p.get("award")
-        award = f'<span class="award">{h(aw["label"].title())}, {h(aw["text"])}</span>' if aw else ""
-        title = (f'<a href="{h(p["url"])}"{ext(p["url"])}>{h(p["title"])}</a>' if p.get("url") else h(p["title"]))
-        return f"""
-        <li class="pub">
-          <div class="abbr"><span class="badge t-{topic_of(p)}">{h(venue_tag(p))}</span></div>
-          <div class="pbody">
-            <div class="ptitle-s">{title}</div>
-            <div class="pauth">{auth}</div>
-            <div class="pven">{venue}{award}</div>
-            <div class="pbtns">{"".join(btn)}</div>
-            {f'<div class="pabs" id="abs{i}" hidden><p>{h(ab)}</p></div>' if ab else ""}
-          </div>
-        </li>"""
-
-    def news_row(n):
+    def news_item(n):
         y, m = n["date"].split("-")
         head = h(n["head"])
         if n.get("url"):
-            head = f'<a href="{h(rel(n["url"], ""))}"{ext(n["url"])}>{head}</a>'
-        return f'<tr><th scope="row">{MONTHS[int(m) - 1]} {y}</th><td>{head}</td></tr>'
+            head = f'<a href="{h(n["url"])}"{ext(n["url"])}>{head}</a>'
+        up = '<span class="up">Upcoming</span>' if n["date"] > TODAY else ""
+        return (f'<li class="row"><p class="side"><time datetime="{h(n["date"])}">{MONTHS[int(m) - 1]} {y}</time></p>'
+                f'<div class="main"><p>{head}{up}</p></div></li>')
+    news_html = '<div class="news-box" tabindex="0" role="region" aria-label="All news"><ol class="rows news">' + "".join(news_item(n) for n in news) + "</ol></div>"
 
-    topics = "".join(f'<li><a href="research/{k}/"><span class="dot t-{k}"></span>{h(t["name"])}</a><span>{h(t["line"])}</span></li>'
-                     for k, t in TOPICS.items())
-    projs = "".join(f'<tr><th scope="row">{h(pr["period"])}</th><td><a href="projects/{h(pr["slug"])}/">{h(pr["title"])}</a><span class="muted"> &middot; {h(pr["partner"])}</span></td></tr>'
-                    for pr in projects)
-    exp = "".join(f'<tr><th scope="row">{h(e["date"])}</th><td><strong>{h(e["organization"])}</strong><span class="muted"> &middot; {h(e["role"])}</span><div class="muted small">{h(e["detail"])}</div></td></tr>' for e in experience)
-    socials = "".join(f'<a href="{h(l["url"])}"{ext(l["url"])}>{h(l["label"])}</a>' for l in site.get("profiles", []) if l.get("url"))
-    email = site.get("email", "")
+    projs = "".join(f"""
+      <li class="row"><p class="side">{h(pr['period'])}</p><div class="main"><p class="pt"><a href="projects/{h(pr['slug'])}/">{h(pr['title'])}</a></p>
+        <p class="pa">{h(pr['partner'])}</p><p class="pd">{h(pr['line'])}</p></div></li>""" for pr in projects)
+    rows = sorted(experience, key=lambda i: (i["end_year"] is not None, -(i["end_year"] or 9999), -i["start_year"]))
+    exp = "".join(f'<li class="row"><p class="side">{h(i["date"].replace("–present", "–now"))}</p><div class="main"><p class="pt">{h(i["organization"])}'
+                  f'<span class="role-in">{h(i["role"])}</span></p><p class="pd">{h(i["detail"])}</p></div></li>' for i in rows)
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{h(site['home_description'])}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{h(site['name'])}">
+  <meta property="og:description" content="{h(site['home_description'])}">
+  <meta property="og:image" content="{h(site['og_image'])}">
+  <meta property="og:url" content="https://chaeminjang.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://chaeminjang.com/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  {css("", "fonts.css")}
+  {css("", "home.css")}
+  <title>{h(site['name'])}</title>
+</head>
+<body>
+<div class="page">
+  {id_card()}
 
-    return page_head(site["name"], site["home_description"], "") + f"""
-<body class="folio">
-  {id_card("", "about")}
-  <main class="wrap">
-    <header class="hero">
-      <div class="hero-text">
-        <h1 class="hname"><b>{h(first)}</b> {h(rest)}</h1>
-        <p class="hdesc">M.S. Student, <a href="https://cs.kaist.ac.kr/">School of Computing</a>, <a href="https://www.kaist.ac.kr/en/">KAIST</a></p>
-        <div class="bio">
-          <p>I'm an M.S. student at KAIST, co-advised by Jihee Kim and Dongman Lee. {h(site['lead'])}</p>
-          <p>{h(site['split'])}</p>
-        </div>
-        <ul class="areas">{topics}</ul>
-      </div>
-      <figure class="hphoto">
-        <img src="assets/images/portrait-square.jpg" width="405" height="405" alt="Portrait of {h(site['name'])}">
-        <figcaption>{h(email)}</figcaption>
-      </figure>
-    </header>
-
-    <section>
-      <h2>news</h2>
-      <div class="newsbox"><table class="dated">{"".join(news_row(n) for n in news)}</table></div>
+  <main>
+    <section class="intro" aria-label="About">
+      <p class="thesis">{h(site['lead'])}</p>
+      <p>{h(site['split'])}</p>
+      <ul class="dirs">{dirs}</ul>
     </section>
 
-    <section>
-      <h2>publications</h2>
-      <ol class="pubs-f">{"".join(paper(i, p) for i, p in enumerate(order(papers)))}
-      </ol>
+    <section aria-labelledby="news-h">
+      <h2 id="news-h">News</h2>
+      {news_html}
     </section>
 
-    <section id="proj-h">
-      <h2>projects</h2>
-      <table class="dated">{projs}</table>
+    <section aria-labelledby="pubs-h">
+      <h2 id="pubs-h">Selected publications</h2>
+      <ol class="rows">{"".join(pub_item(p) for p in pub + pre)}</ol>
     </section>
 
-    <section id="exp-h">
-      <h2>experience</h2>
-      <table class="dated">{exp}</table>
+    <section aria-labelledby="proj-h">
+      <h2 id="proj-h">Projects</h2>
+      <ol class="rows">{projs}</ol>
     </section>
 
-    <div class="social">{socials}</div>
+    <section aria-labelledby="exp-h">
+      <h2 id="exp-h">Experience</h2>
+      <ol class="rows">{exp}</ol>
+    </section>
+
+    {home_footer()}
   </main>
-  <footer class="foot">&copy; {h(site['footer_year'])} {h(site['name'])}. Layout based on <a href="https://github.com/alshedivat/al-folio">al-folio</a>. Last updated {MONTHS[int(TODAY[5:]) - 1]} {TODAY[:4]}.</footer>
-  <script>
-  document.querySelectorAll('.pbtn[aria-controls]').forEach(function (b) {{
-    b.addEventListener('click', function () {{
-      var el = document.getElementById(b.getAttribute('aria-controls'));
-      var open = el.hidden; el.hidden = !open; b.setAttribute('aria-expanded', open);
-      b.classList.toggle('on', open);
-    }});
-  }});
-  </script>
+</div>
+{STREAM}
+{SCAN}
 </body>
 </html>
 """
-
 
 if __name__ == "__main__":
     unknown = [k for k in research if not k.startswith("_") and k not in {key_of(p) for p in papers}]
