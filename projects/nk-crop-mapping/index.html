@@ -38,7 +38,7 @@
     <section><figure class="fig"><img src="../../assets/images/projects/nk-crop-method.png" alt="Four-step method: two models guess, keep where both agree, train our model, map every field" loading="lazy"><figcaption>Method: two existing classifiers label North Korean pixels, we keep only where they agree, train a small transformer on those labels, and map all cropland at 10 m.</figcaption></figure></section>
     <section><h2>Why it is hard</h2><div class="prose"><p>There are no public field labels for North Korea, so a crop classifier cannot be trained there directly, and models trained in other countries transfer imperfectly.</p></div></section><section><h2>What we did</h2><div class="prose"><ul class="bul"><li>Two existing classifiers, one trained in China and one in the US and France, label Sentinel-2 pixels</li><li>We keep the pixels where both agree as training labels</li><li>A small transformer is trained on those labels and refined by self-training</li><li>The model maps rice, maize and wheat/barley at 10 m across North and South Hwanghae, 2019–2025</li></ul></div></section><section><h2>How we check it</h2><div class="prose"><p>With no field ground truth, accuracy is measured as agreement with independent estimates: national statistics, the Rural Development Administration, and other published crop maps.</p></div></section>
     
-    <footer>&copy; 2026 Chaemin Jang · Updated Nov 2026</footer>
+    <footer>&copy; 2026 Chaemin Jang · Updated Dec 2026</footer>
   </main>
 </div>
 <script>
